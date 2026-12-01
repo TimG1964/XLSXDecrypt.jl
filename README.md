@@ -1,9 +1,9 @@
 
 # XLSXDecrypt.jl
 
-An experimental package to allow XLSX.jl to open password encrypted Excel workbooks.
+An experimental package to allow XLSX.jl to read and write password encrypted Excel workbooks.
 
-This package was written by Claude with a small amount of input from me. I do not understand encryption. My simple test case works but it has not been extensively tested.
+This package was written by Claude with a small amount of input from me. I do not understand encryption. My simple test cases work but it has not been extensively tested.
 
 ## Requirements
 
@@ -57,7 +57,7 @@ XLSXFile("IOBuffer(data=UInt8[...], readable=true, writable=false, seekable=true
 `encrypt_xlsx` password-protects an `.xlsx` file so that Excel will prompt for the
 password when opening it. `input` may be a file path, a byte vector or an `IO`;
 `output` may be a file path or an `IO` (and may be the same path as `input`).
-Encryption uses the same scheme and settings as Excel (AES-256, SHA-512,
+Encryption uses the same scheme and settings as Excel itself (AES-256, SHA-512,
 100,000 key-derivation iterations).
 
 ```julia
